@@ -48,13 +48,15 @@ test('helpers', () => {
 
 test('pages publiques', async () => {
   const v = agent();
-  for (const p of ['/', '/artisans', '/aide', '/contact', '/tarifs-artisans', '/plombier/paris', '/connexion', '/inscription', '/mot-de-passe-oublie', '/confidentialite', '/mentions-legales', '/conditions']) {
+  for (const p of ['/', '/artisans', '/aide', '/contact', '/tarifs-artisans', '/plombier/paris', '/plombier', '/petits-travaux', '/comment-ca-marche', '/devenir-artisan', '/a-propos', '/connexion', '/inscription', '/mot-de-passe-oublie', '/confidentialite', '/mentions-legales', '/conditions']) {
     assert.equal((await v(p)).status, 200, p);
   }
   assert.equal((await v('/plombier/lyon')).status, 404);
+  assert.equal((await v('/macon')).status, 404);
   const sm = await v('/sitemap.xml');
   assert.match(sm.type, /xml/);
   assert.ok(sm.text.includes('/electricien/montreuil'));
+  assert.ok(sm.text.includes('/devenir-artisan'));
   assert.ok((await v('/robots.txt')).text.includes('Sitemap:'));
 });
 

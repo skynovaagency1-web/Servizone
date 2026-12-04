@@ -1,0 +1,47 @@
+<%- include('partials/head') %>
+<div class="wrap">
+  <div class="page-head grid grid-2" style="align-items:center;gap:40px">
+    <div>
+      <p class="eyebrow"><a href="/">Accueil</a> · <%= CATEGORIES[trade.category] %></p>
+      <h1 class="display"><%= trade.label %></h1>
+      <p class="muted" style="max-width:560px"><%= trade.intro %></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <a class="btn btn-dark" href="/demandes/nouvelle?categorie=<%= trade.category %>">Demander un devis gratuit <span class="arrow">→</span></a>
+        <a class="btn btn-light" href="/artisans?categorie=<%= trade.category %>">Voir les <%= trade.plural %></a>
+      </div>
+    </div>
+    <img src="<%= photoFor(trade.category, 0).replace('-s.webp', '-l.webp') %>" alt="<%= CATEGORIES[trade.category] %>" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px">
+  </div>
+
+  <section class="grid grid-2" style="align-items:stretch">
+    <div class="panel">
+      <p class="eyebrow">Interventions courantes</p>
+      <h2>Ce que nos <%= trade.plural %> font pour vous</h2>
+      <ul class="check-list"><% trade.tasks.forEach(t => { %><li><%= t %></li><% }) %></ul>
+    </div>
+    <div class="panel panel-dark">
+      <p class="eyebrow" style="color:var(--gold)">Conseils</p>
+      <h2>Pour un devis juste du premier coup</h2>
+      <ul class="check-list"><% trade.tips.forEach(t => { %><li><%= t %></li><% }) %></ul>
+      <p class="muted small" style="margin-top:18px">Votre adresse exacte et votre téléphone ne sont transmis qu’à l’artisan dont vous acceptez le devis.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><div><p class="eyebrow">Artisans vérifiés</p><h2 class="display"><%= artisans.length ? 'Nos ' + trade.plural : 'Bientôt nos ' + trade.plural %></h2></div>
+      <% if (artisans.length) { %><a class="btn btn-light" href="/artisans?categorie=<%= trade.category %>">Tout voir <span class="arrow">→</span></a><% } %></div>
+    <% if (!artisans.length) { %>
+      <div class="panel"><p class="muted" style="margin:0">Aucun professionnel vérifié n'est encore inscrit pour ce métier. Publiez votre demande : notre équipe vous trouve quelqu'un. Vous êtes <%= trade.label.toLowerCase() %> ? <a href="/devenir-artisan">Rejoignez Servizone</a>.</p></div>
+    <% } else { %>
+      <div class="grid grid-3"><% artisans.forEach(a => { %><%- include('partials/artisan-card', { a }) %><% }) %></div>
+    <% } %>
+  </section>
+
+  <section>
+    <h2 style="font-size:1.2rem"><%= trade.label %> près de chez vous</h2>
+    <div class="link-cloud"><% Object.entries(CITIES).forEach(([k, c]) => { %><a href="/<%= metier %>/<%= k %>"><%= trade.label %> à <%= c.name %></a><% }) %></div>
+    <h2 style="font-size:1.2rem;margin-top:24px">Nos autres métiers</h2>
+    <div class="link-cloud"><% Object.entries(TRADES).filter(([k]) => k !== metier).forEach(([k, t]) => { %><a href="/<%= k %>"><%= t.label %></a><% }) %></div>
+  </section>
+</div>
+<%- include('partials/foot') %>

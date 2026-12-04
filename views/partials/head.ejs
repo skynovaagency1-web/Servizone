@@ -22,7 +22,7 @@
     <div class="nav-links" id="nav-links">
       <a href="/artisans" class="<%= path.startsWith('/artisans') ? 'active' : '' %>">Trouver un artisan</a>
       <% if (!user) { %>
-        <a href="/inscription?role=artisan">Vous êtes artisan ?</a>
+        <a href="/devenir-artisan" class="<%= path === '/devenir-artisan' ? 'active' : '' %>">Vous êtes artisan ?</a>
         <a href="/connexion" class="<%= path === '/connexion' ? 'active' : '' %>">Connexion</a>
         <a class="btn btn-dark btn-sm" href="/demandes/nouvelle">Publier une demande</a>
       <% } else if (user.role === 'client') { %>
