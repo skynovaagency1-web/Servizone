@@ -253,3 +253,9 @@ details.faq p { margin: .6em 0 0; color: var(--muted); }
 .price-card { display: grid; gap: 14px; align-content: start; }
 .price-card .amount { font-family: var(--display); font-weight: 300; font-size: 3.4rem; line-height: 1; }
 .price-card ul { padding-left: 18px; margin: 0; display: grid; gap: 6px; }
+
+/* Listes à coches (pages métier, artisans, fonctionnement) */
+.check-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.check-list li { position: relative; padding-left: 28px; }
+.check-list li::before { content: '✓'; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: .72rem; background: var(--sand); color: var(--brown); }
+.panel-dark .check-list li::before { background: rgba(205,182,158,.18); color: var(--gold); }

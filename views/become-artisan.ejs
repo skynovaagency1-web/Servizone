@@ -1,0 +1,67 @@
+<%- include('partials/head') %>
+<div class="wrap">
+  <section class="hero" style="--hero-img:url('<%= photoFor('electricite', 1).replace('-s.webp', '-l.webp') %>')">
+    <div class="watermark" aria-hidden="true">ARTISANS</div>
+    <div style="position:relative;max-width:640px">
+      <p class="eyebrow">Plombiers · Électriciens · Peintres · Multiservices</p>
+      <h1 class="display">Des chantiers<br><em>près de chez vous</em></h1>
+      <p class="lead">Recevez les demandes de particuliers de votre secteur, envoyez des devis conformes en quelques clics et laissez vos avis parler pour vous. Gratuit pendant la phase pilote.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+        <a class="btn btn-sand" href="/inscription?role=artisan">Créer mon profil <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="/tarifs-artisans">Voir les tarifs</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><div><p class="eyebrow">Pourquoi Servizone</p><h2 class="display">Moins de démarchage, plus de chantiers</h2></div></div>
+    <div class="grid grid-3">
+      <div class="panel"><h3>Des demandes ciblées</h3><p class="muted">Vous choisissez vos métiers et vos départements : vous ne recevez par e-mail que les demandes qui vous correspondent.</p></div>
+      <div class="panel"><h3>Des devis en quelques clics</h3><p class="muted">Ajoutez vos lignes, Servizone calcule les totaux HT et TTC et ajoute les mentions obligatoires et votre assurance.</p></div>
+      <div class="panel"><h3>Un profil qui inspire confiance</h3><p class="muted">Badge vérifié, avis de vrais clients et photos de vos réalisations : les particuliers savent à qui ils ont affaire.</p></div>
+      <div class="panel"><h3>Des demandes avec photos</h3><p class="muted">Les particuliers joignent des photos et leurs disponibilités : vous chiffrez juste avant de vous déplacer.</p></div>
+      <div class="panel"><h3>Une messagerie intégrée</h3><p class="muted">Répondez aux questions du client directement depuis le devis, sans échanger vos coordonnées trop tôt.</p></div>
+      <div class="panel"><h3>Sans commission</h3><p class="muted">Le client vous paie directement. Pendant le pilote, Servizone ne vous coûte rien.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid grid-2" style="align-items:stretch">
+      <div class="panel panel-dark">
+        <p class="eyebrow" style="color:var(--gold)">Comment rejoindre</p>
+        <h2 class="display" style="font-family:var(--display);font-weight:300;font-size:2.2rem">En trois étapes</h2>
+        <div class="grid" style="margin-top:18px">
+          <div class="icon-row"><span class="icon">1</span><div><strong>Créez votre compte</strong><br><span class="muted small">Nom, e-mail, téléphone et mot de passe.</span></div></div>
+          <div class="icon-row"><span class="icon">2</span><div><strong>Complétez votre profil</strong><br><span class="muted small">Entreprise, SIRET, métiers, départements et assurance décennale.</span></div></div>
+          <div class="icon-row"><span class="icon">3</span><div><strong>Nous vérifions, vous recevez des demandes</strong><br><span class="muted small">Une fois votre profil validé par notre équipe, vous pouvez envoyer vos devis.</span></div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">À préparer</p>
+        <h2>Les documents demandés</h2>
+        <ul class="check-list">
+          <li>Votre numéro SIRET (entreprise ou micro-entreprise active)</li>
+          <li>Votre attestation d'assurance décennale en cours de validité : assureur, numéro de contrat, date de fin</li>
+          <li>Votre qualification, si votre métier l'exige</li>
+          <li>Quelques photos de vos réalisations (facultatif, mais très apprécié des clients)</li>
+        </ul>
+        <p class="muted small">Zone pilote : Paris et petite couronne (75, 92, 93, 94).</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="font-size:1.2rem">Questions fréquentes des artisans</h2>
+    <details class="faq"><summary>Combien ça coûte ?</summary><p>Rien pendant la phase pilote : ni abonnement, ni commission, ni engagement. Vous serez prévenu bien avant tout changement. <a href="/tarifs-artisans">Voir les tarifs</a>.</p></details>
+    <details class="faq"><summary>Combien de temps prend la vérification ?</summary><p>Notre équipe contrôle chaque profil à la main dès qu'il est complet. Vous êtes prévenu dès qu'il est validé.</p></details>
+    <details class="faq"><summary>Quand ai-je les coordonnées du client ?</summary><p>Dès qu'il accepte votre devis. Avant, vous échangez avec lui par la messagerie du devis.</p></details>
+    <details class="faq"><summary>Suis-je obligé de répondre à toutes les demandes ?</summary><p>Non. Vous répondez seulement à celles qui vous intéressent.</p></details>
+  </section>
+
+  <section class="panel" style="text-align:center">
+    <h2>Prêt à recevoir vos premières demandes ?</h2>
+    <a class="btn btn-dark" href="/inscription?role=artisan">Créer mon profil artisan <span class="arrow">→</span></a>
+    <p class="muted small" style="margin-top:12px">Une question avant de vous lancer ? <a href="/contact?sujet=question">Écrivez-nous</a>.</p>
+  </section>
+</div>
+<%- include('partials/foot') %>

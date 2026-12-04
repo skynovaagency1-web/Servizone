@@ -44,6 +44,10 @@ router.get('/confidentialite', async (req, res) => res.render('legal/confidentia
 router.get('/mentions-legales', async (req, res) => res.render('legal/mentions', { title: 'Mentions légales' }));
 router.get('/conditions', async (req, res) => res.render('legal/conditions', { title: "Conditions d'utilisation" }));
 
+router.get('/comment-ca-marche', async (req, res) => res.render('how-it-works', { title: 'Comment ça marche', description: 'Publiez votre demande, comparez des devis détaillés d’artisans vérifiés et notez-les après le chantier. Découvrez nos vérifications : SIRET, assurance décennale, devis conformes.' }));
+router.get('/devenir-artisan', async (req, res) => res.render('become-artisan', { title: 'Devenir artisan partenaire', description: 'Plombier, électricien, peintre ou artisan multiservice : recevez des demandes de chantiers près de chez vous, gratuitement pendant la phase pilote.' }));
+router.get('/a-propos', async (req, res) => res.render('about', { title: 'À propos', description: 'Servizone aide les particuliers à trouver un artisan vérifié près de chez eux, simplement et en toute confiance.' }));
+
 router.get('/aide', async (req, res) => res.render('help', { title: 'Questions fréquentes', description: 'Comment fonctionne Servizone pour les particuliers et les artisans : demandes, devis, vérifications, avis et données personnelles.' }));
 
 router.get('/tarifs-artisans', async (req, res) => res.render('pricing', { title: 'Tarifs artisans', description: 'Servizone est gratuit pour les artisans pendant la phase pilote.' }));
@@ -95,10 +99,24 @@ router.get('/:metier/:ville', async (req, res, next) => {
   });
 });
 
+// Pages métier : /plombier, /electricien, /peintre, /petits-travaux
+router.get('/:metier', async (req, res, next) => {
+  const trade = TRADES[req.params.metier];
+  if (!trade) return next();
+  const artisans = await all(`${ARTISAN_SELECT} WHERE a.verified = 1 AND (',' || a.trades || ',') LIKE ?
+    GROUP BY u.id ORDER BY rating DESC NULLS LAST, review_count DESC LIMIT 6`, `%,${trade.category},%`);
+  res.render('trade', {
+    title: `${trade.label} : devis gratuits d’artisans vérifiés`,
+    description: `Trouvez un ${trade.label.toLowerCase()} vérifié près de chez vous : ${trade.jobs}. Devis détaillés gratuits, avis clients, SIRET et assurance décennale contrôlés.`,
+    trade, artisans, metier: req.params.metier, TRADES, CITIES,
+  });
+});
+
 router.get('/robots.txt', async (req, res) => res.type('text/plain').send(`User-agent: *\nDisallow: /admin\nDisallow: /espace-artisan\nDisallow: /demandes\nDisallow: /devis\nSitemap: ${mailer.APP_URL}/sitemap.xml\n`));
 
 router.get('/sitemap.xml', async (req, res) => {
-  const urls = ['/', '/artisans', '/aide', '/contact', '/tarifs-artisans', '/inscription?role=artisan'];
+  const urls = ['/', '/artisans', '/comment-ca-marche', '/devenir-artisan', '/a-propos', '/aide', '/contact', '/tarifs-artisans', '/inscription?role=artisan', '/mentions-legales', '/confidentialite', '/conditions'];
+  for (const t of Object.keys(TRADES)) urls.push(`/${t}`);
   for (const t of Object.keys(TRADES)) for (const c of Object.keys(CITIES)) urls.push(`/${t}/${c}`);
   for (const a of await all('SELECT user_id FROM artisans WHERE verified = 1')) urls.push(`/artisans/${a.user_id}`);
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${mailer.APP_URL}${u.replace(/&/g, '&amp;')}</loc></url>`).join('\n')}\n</urlset>\n`);
