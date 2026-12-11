@@ -9,6 +9,12 @@
   // Fichiers statiques (CSS, polices, favicon) servis directement par Cloudflare.
   "assets": { "directory": "./public" },
   "observability": { "enabled": true },
+  // Domaine du site (zone daviservice.com dans le même compte Cloudflare). Le déploiement crée les domaines personnalisés.
+  "routes": [
+    { "pattern": "daviservice.com", "custom_domain": true },
+    { "pattern": "www.daviservice.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
   "vars": {
     "NODE_ENV": "production",
     "APP_URL": "https://daviservice.com",
