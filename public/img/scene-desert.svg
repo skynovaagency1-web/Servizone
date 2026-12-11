@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <!-- Décor du héros : architecture de pierre sablée ouverte sur un désert (aucune image externe). -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9c6cf"/>
+      <stop offset=".45" stop-color="#d9dcd8"/>
+      <stop offset="1" stop-color="#eee4d4"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2d5c1"/>
+      <stop offset="1" stop-color="#cdbba2"/>
+    </linearGradient>
+    <linearGradient id="ceil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cdbda7"/>
+      <stop offset="1" stop-color="#b9a68c"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d8c9b3"/>
+      <stop offset="1" stop-color="#c4b199"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a99479"/>
+      <stop offset="1" stop-color="#cbb9a1"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".2"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".55" cy=".42" r=".5">
+      <stop offset="0" stop-color="#fff6e6" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff6e6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="haze" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  0 0 0 .22 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="rock" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .05" numOctaves="4" seed="9" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .42  0 0 0 0 .35  0 0 0 0 .27  0 0 0 .35 -.05"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+
+  <!-- Ciel et nuages -->
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".55" filter="url(#soft)">
+    <ellipse cx="300" cy="300" rx="240" ry="40"/>
+    <ellipse cx="1050" cy="250" rx="300" ry="46"/>
+    <ellipse cx="760" cy="360" rx="200" ry="26"/>
+  </g>
+  <rect width="1600" height="1000" fill="url(#sun)"/>
+
+  <!-- Mesas lointaines -->
+  <g filter="url(#haze)">
+    <path d="M0 560 L60 470 L150 455 L190 400 L300 392 L330 440 L420 452 L470 520 L560 540 L640 505 L700 520 L780 470 L880 462 L930 510 L1010 520 L1080 450 L1180 440 L1220 490 L1320 500 L1400 470 L1600 480 L1600 640 L0 640Z" fill="#cfc0aa" opacity=".8"/>
+    <path d="M0 610 L90 560 L210 548 L260 500 L360 506 L400 560 L520 580 L620 560 L700 590 L820 560 L900 580 L1000 600 L1100 560 L1240 552 L1300 590 L1450 580 L1600 560 L1600 680 L0 680Z" fill="#c1ae94" opacity=".85"/>
+  </g>
+
+  <!-- Sol de sable et dunes -->
+  <path d="M0 640 Q400 612 800 630 T1600 628 L1600 1000 L0 1000Z" fill="url(#floor)"/>
+  <path d="M0 640 Q400 612 800 630 T1600 628 L1600 1000 L0 1000Z" filter="url(#grain)" fill="#000"/>
+  <path d="M520 1000 Q700 840 900 860 Q1080 880 1200 1000Z" fill="#eadfcf"/>
+  <path d="M0 860 Q180 800 380 850 Q520 890 600 1000 L0 1000Z" fill="#e6d9c6" opacity=".9"/>
+  <path d="M1250 1000 Q1360 900 1600 880 L1600 1000Z" fill="#ece2d3"/>
+
+  <!-- Plafond en surplomb, bord irrégulier -->
+  <path d="M0 0 H1600 V120 Q1460 150 1380 140 Q1250 120 1180 170 Q1100 210 960 190 Q820 170 720 200 Q600 230 470 190 Q380 160 300 210 Q200 260 150 230 Q80 200 0 240Z" fill="url(#ceil)"/>
+  <path d="M0 0 H1600 V120 Q1460 150 1380 140 Q1250 120 1180 170 Q1100 210 960 190 Q820 170 720 200 Q600 230 470 190 Q380 160 300 210 Q200 260 150 230 Q80 200 0 240Z" filter="url(#rock)" fill="#000"/>
+  <path d="M0 240 Q80 200 150 230 Q200 260 300 210 Q380 160 470 190 Q600 230 720 200 Q820 170 960 190 Q1100 210 1180 170 Q1250 120 1380 140 Q1460 150 1600 120" fill="none" stroke="#e8dccb" stroke-width="3" opacity=".7"/>
+
+  <!-- Mur droit avec ouverture arrondie -->
+  <path d="M1290 130 H1600 V1000 H1360 Q1320 940 1290 900Z" fill="url(#wall)"/>
+  <path d="M1290 130 H1600 V1000 H1360 Q1320 940 1290 900Z" filter="url(#rock)" fill="#000" opacity=".6"/>
+  <rect x="1380" y="250" width="160" height="430" rx="40" fill="url(#inner)"/>
+  <rect x="1380" y="250" width="160" height="430" rx="40" fill="none" stroke="#e8dccb" stroke-width="2" opacity=".6"/>
+  <rect x="1404" y="560" width="112" height="6" rx="3" fill="#e8dccb" opacity=".7"/>
+
+  <!-- Paroi de verre à gauche -->
+  <path d="M60 210 L230 160 L230 830 L60 930Z" fill="url(#glass)" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M230 160 L300 150 L300 790 L230 830Z" fill="url(#glass)" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>
+  <path d="M80 260 L210 220" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+
+  <!-- Lumière au sol -->
+  <ellipse cx="820" cy="820" rx="420" ry="60" fill="#fff8ec" opacity=".35" filter="url(#soft)"/>
+</svg>

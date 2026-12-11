@@ -1,10 +1,10 @@
 <%- include('partials/head') %>
 <% const cats = Object.entries(CATEGORIES); %>
 <div class="wrap">
-  <section class="hero" style="--hero-img:url('<%= HERO %>')">
+  <section class="hero">
     <div class="watermark" aria-hidden="true">DAVISERVICE</div>
     <div class="hero-grid">
-      <div>
+      <div class="hero-copy glass">
         <p class="eyebrow">Plomberie · Électricité · Peinture · Petits travaux</p>
         <h1 class="display">Le bon artisan,<br><em>près de chez vous</em></h1>
         <p class="lead">Décrivez vos travaux en deux minutes, ajoutez quelques photos et recevez des devis détaillés d'artisans vérifiés de votre secteur. Gratuit et sans engagement.</p>
@@ -21,7 +21,7 @@
           <span class="chip">★ Avis de clients réels</span>
         </div>
       </div>
-      <div>
+      <div class="showcase">
         <p class="deck-label">Ils font appel à Daviservice</p>
         <div class="deck" id="deck" aria-label="Exemples de travaux">
           <% const featured = [['plomberie','Fuite sous évier réparée','Paris 11e'],['peinture','Salon repeint en 2 jours','Montreuil'],['electricite','Tableau électrique remis aux normes','Boulogne'],['petits-travaux','Étagères et luminaires posés','Vincennes'],['peinture','Chambre d’enfant rafraîchie','Saint-Denis']]; %>
@@ -32,6 +32,8 @@
             </article>
           <% }) %>
         </div>
+        <div class="plinth" aria-hidden="true"><span class="mark">D&amp;S</span></div>
+        <a class="add-chip" href="/demandes/nouvelle"><b aria-hidden="true">+</b>Publier une demande</a>
       </div>
     </div>
   </section>
