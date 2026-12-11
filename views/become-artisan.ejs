@@ -1,13 +1,13 @@
 <%- include('partials/head') %>
 <div class="wrap">
-  <section class="hero" style="--hero-img:url('<%= photoFor('electricite', 2).replace('-s.webp', '-l.webp') %>')">
+  <section class="hero">
     <div class="watermark" aria-hidden="true">ARTISANS</div>
-    <div style="position:relative;max-width:640px">
+    <div class="hero-copy glass" style="position:relative;max-width:640px">
       <p class="eyebrow">Plombiers · Électriciens · Peintres · Multiservices</p>
       <h1 class="display">Des chantiers<br><em>près de chez vous</em></h1>
       <p class="lead">Recevez les demandes de particuliers de votre secteur, envoyez des devis conformes en quelques clics et laissez vos avis parler pour vous. Gratuit pendant la phase pilote.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
-        <a class="btn btn-sand" href="/inscription?role=artisan">Créer mon profil <span class="arrow">→</span></a>
+        <a class="btn btn-dark" href="/inscription?role=artisan">Créer mon profil <span class="arrow">→</span></a>
         <a class="btn btn-ghost" href="/tarifs-artisans">Voir les tarifs</a>
       </div>
     </div>
