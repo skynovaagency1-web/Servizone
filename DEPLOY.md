@@ -30,14 +30,14 @@ On GitHub, open the pull request and click **Merge**. Cloudflare deploys the `ma
 
 1. Go to **Compute → Workers & Pages → Create → Import a repository**.
 2. Connect GitHub if needed, then choose `skynovaagency1-web/Daviservice`.
-3. Keep the suggested settings: project name `servizone`, build command empty, deploy command `npx wrangler deploy`, branch `main`.
-4. Click **Create and deploy**. After a minute or two the site is live at `https://servizone.<your-account>.workers.dev`.
+3. Keep the suggested settings: project name `daviservice`, build command empty, deploy command `npx wrangler deploy`, branch `main`.
+4. Click **Create and deploy**. After a minute or two the site is live at `https://daviservice.<your-account>.workers.dev`.
 
 Every later merge on `main` redeploys automatically.
 
 ## 5. Add the secrets
 
-In the `servizone` Worker, go to **Settings → Variables and Secrets → Add**. Choose the **Secret** type for each:
+In the `daviservice` Worker, go to **Settings → Variables and Secrets → Add**. Choose the **Secret** type for each:
 
 | Name | Value |
 | --- | --- |
@@ -52,7 +52,7 @@ Click **Deploy** to apply them. The admin account is created on the first visit 
 ## 6. Use your own domain
 
 1. Add your domain (for example `daviservice.fr`) to Cloudflare: **Websites → Add a site**, then follow the steps to change the nameservers at your registrar.
-2. In the `servizone` Worker, go to **Settings → Domains & Routes → Add → Custom domain** and enter `daviservice.fr` (and `www.daviservice.fr` if you like).
+2. In the `daviservice` Worker, go to **Settings → Domains & Routes → Add → Custom domain** and enter `daviservice.fr` (and `www.daviservice.fr` if you like).
 3. If your domain isn't `daviservice.fr`, change `APP_URL` and `MAIL_FROM` in `wrangler.jsonc` (links in emails and the sitemap use them).
 
 ## 7. Send emails (Resend)
