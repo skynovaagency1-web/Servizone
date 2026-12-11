@@ -9,6 +9,13 @@ const { render } = require('./render');
 
 const app = express();
 app.set('trust proxy', 1);
+
+// www.daviservice.com → daviservice.com (une seule adresse pour le référencement).
+app.use((req, res, next) => {
+  const host = req.headers.host || '';
+  if (host.startsWith('www.')) return res.redirect(301, `https://${host.slice(4)}${req.originalUrl}`);
+  next();
+});
 app.disable('x-powered-by');
 
 // Rendu sans système de fichiers (compatible Cloudflare Workers).
