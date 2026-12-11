@@ -11,8 +11,8 @@
   "observability": { "enabled": true },
   "vars": {
     "NODE_ENV": "production",
-    "APP_URL": "https://daviservice.skynovaagency.workers.dev",
-    "MAIL_FROM": "Daviservice <noreply@daviservice.fr>"
+    "APP_URL": "https://daviservice.com",
+    "MAIL_FROM": "Daviservice <noreply@daviservice.com>"
   },
   "d1_databases": [
     {

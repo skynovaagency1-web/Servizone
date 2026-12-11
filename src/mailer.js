@@ -4,7 +4,7 @@ const { run } = require('./db');
 
 const cfg = () => ({
   key: process.env.RESEND_API_KEY,
-  from: process.env.MAIL_FROM || 'Daviservice <noreply@daviservice.fr>',
+  from: process.env.MAIL_FROM || 'Daviservice <noreply@daviservice.com>',
   url: (process.env.APP_URL || `http://localhost:${process.env.PORT || 3000}`).replace(/\/$/, ''),
 });
 const link = (p) => cfg().url + p;

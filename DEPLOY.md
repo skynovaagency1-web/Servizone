@@ -51,9 +51,11 @@ Click **Deploy** to apply them. The admin account is created on the first visit 
 
 ## 6. Use your own domain
 
-1. Add your domain (for example `daviservice.fr`) to Cloudflare: **Websites → Add a site**, then follow the steps to change the nameservers at your registrar.
-2. In the `daviservice` Worker, go to **Settings → Domains & Routes → Add → Custom domain** and enter `daviservice.fr` (and `www.daviservice.fr` if you like).
-3. If your domain isn't `daviservice.fr`, change `APP_URL` and `MAIL_FROM` in `wrangler.jsonc` (links in emails and the sitemap use them).
+The site's domain is `daviservice.com` (already set as `APP_URL` and `MAIL_FROM` in `wrangler.jsonc`).
+
+1. Add the domain to Cloudflare: **Websites → Add a site** (or **Domains → Onboard a domain**), enter `daviservice.com`, pick the **Free** plan, then replace the nameservers at your registrar with the two Cloudflare shows. Wait until Cloudflare says the domain is **Active**.
+2. In the `daviservice` Worker, go to **Settings → Domains & Routes → Add → Custom domain** and enter `daviservice.com`. Do it again for `www.daviservice.com` (the site redirects www to the main address).
+3. If you ever change domain, update `APP_URL` and `MAIL_FROM` in `wrangler.jsonc` (links in emails and the sitemap use them).
 
 ## 7. Send emails (Resend)
 
