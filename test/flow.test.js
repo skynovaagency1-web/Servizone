@@ -168,3 +168,17 @@ test('contact et signalements', async () => {
   assert.ok(r.text.includes('Message envoyé'));
   assert.ok(await one("SELECT id FROM contact_messages WHERE email = 'paul@t.test' AND topic = 'artisan'"));
 });
+
+test('SEO : canonical, Open Graph et données structurées', async () => {
+  const html = await (await fetch(base + '/')).text();
+  assert.match(html, /<link rel="canonical" href="http:\/\/localhost:\d+\/">/);
+  assert.match(html, /<meta property="og:site_name" content="Daviservice">/);
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(ld[0]['@type'], 'WebSite');
+  assert.equal(ld[0].name, 'Daviservice');
+  const other = await (await fetch(base + '/artisans')).text();
+  assert.doesNotMatch(other, /application\/ld\+json/);
+  const www = await new Promise((r) => require('node:http').get(base + '/artisans?x=1', { headers: { host: 'www.daviservice.com' } }, (res) => { res.resume(); r(res); }));
+  assert.equal(www.statusCode, 301);
+  assert.equal(www.headers.location, 'https://daviservice.com/artisans?x=1');
+});
