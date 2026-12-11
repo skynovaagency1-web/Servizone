@@ -4,7 +4,7 @@ const own = (name, size = 's') => `/img/${name}-${size}.webp`;
 const PHOTOS = {
   plomberie: [own('plombier-evier'), own('cuisine-robinet')],
   electricite: [own('electricien-panneau'), own('electricien-disjoncteurs'), own('electricien-tableau')],
-  peinture: [own('peintre-mur')],
+  peinture: [own('peintre-rouleau'), own('peintre-mur')],
   'petits-travaux': [own('pose-etageres')],
 };
 const HERO = own('cuisine-robinet', 'l');
