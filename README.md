@@ -1,6 +1,6 @@
-# Servizone
+# Daviservice
 
-Servizone met en relation les particuliers avec des artisans vérifiés près de chez eux pour leurs travaux de plomberie, d'électricité, de peinture et leurs petits travaux.
+Daviservice met en relation les particuliers avec des artisans vérifiés près de chez eux pour leurs travaux de plomberie, d'électricité, de peinture et leurs petits travaux.
 
 Première version (pilote) : gratuite, sans paiement en ligne.
 
@@ -44,7 +44,7 @@ npm run dev        # http://localhost:8787 (Cloudflare en local : D1 et R2 simul
 npm test
 ```
 
-Mode Node.js seul (base SQLite dans `data/`, photos dans `uploads/`) : `npm run seed` puis `npm start` (http://localhost:3000). Comptes de démonstration (mot de passe `servizone123`) : `camille@servizone.test` (particulier), `karim@`, `sophie@`, `thomas@servizone.test` (artisans), `admin@servizone.test` (admin).
+Mode Node.js seul (base SQLite dans `data/`, photos dans `uploads/`) : `npm run seed` puis `npm start` (http://localhost:3000). Comptes de démonstration (mot de passe `servizone123`) : `camille@daviservice.test` (particulier), `karim@`, `sophie@`, `thomas@daviservice.test` (artisans), `admin@daviservice.test` (admin).
 
 | Variable | Rôle |
 | --- | --- |

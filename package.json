@@ -2,7 +2,7 @@
   "name": "servizone",
   "version": "0.2.0",
   "private": true,
-  "description": "Servizone : mise en relation entre particuliers et artisans locaux (plomberie, électricité, peinture, petits travaux).",
+  "description": "Daviservice : mise en relation entre particuliers et artisans locaux (plomberie, électricité, peinture, petits travaux).",
   "engines": {
     "node": ">=22.13"
   },

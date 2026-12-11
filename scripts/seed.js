@@ -14,11 +14,11 @@ const user = async (role, name, email, phone) => Number((await run('INSERT INTO 
 const inYear = new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10);
 
 (async () => {
-  await user('admin', 'Équipe Servizone', 'admin@servizone.test', '0100000000');
+  await user('admin', 'Équipe Daviservice', 'admin@daviservice.test', '0100000000');
   const artisans = [
-    ['Karim Benali', 'karim@servizone.test', 'Benali Plomberie', '99900000100001', '12 rue Oberkampf, 75011 Paris', 'plomberie', '75,93,94', 'Plombier chauffagiste depuis 15 ans. Dépannage, salle de bain, chauffe-eau.', 'CAP Installateur sanitaire'],
-    ['Sophie Martin', 'sophie@servizone.test', 'Atelier Couleurs', '99900000200009', '4 avenue de Paris, 94300 Vincennes', 'peinture,petits-travaux', '75,94', 'Peintre décoratrice : enduits, peinture intérieure, papier peint. Chantiers propres et soignés.', 'Qualibat 6111'],
-    ['Thomas Leroy', 'thomas@servizone.test', 'Leroy Électricité', '99900000300007', '8 rue Gallieni, 92100 Boulogne-Billancourt', 'electricite', '75,92', 'Électricien certifié : mise aux normes NF C 15-100, tableaux, éclairage.', 'RGE Qualifelec'],
+    ['Karim Benali', 'karim@daviservice.test', 'Benali Plomberie', '99900000100001', '12 rue Oberkampf, 75011 Paris', 'plomberie', '75,93,94', 'Plombier chauffagiste depuis 15 ans. Dépannage, salle de bain, chauffe-eau.', 'CAP Installateur sanitaire'],
+    ['Sophie Martin', 'sophie@daviservice.test', 'Atelier Couleurs', '99900000200009', '4 avenue de Paris, 94300 Vincennes', 'peinture,petits-travaux', '75,94', 'Peintre décoratrice : enduits, peinture intérieure, papier peint. Chantiers propres et soignés.', 'Qualibat 6111'],
+    ['Thomas Leroy', 'thomas@daviservice.test', 'Leroy Électricité', '99900000300007', '8 rue Gallieni, 92100 Boulogne-Billancourt', 'electricite', '75,92', 'Électricien certifié : mise aux normes NF C 15-100, tableaux, éclairage.', 'RGE Qualifelec'],
   ];
   const ids = [];
   for (const [i, [name, email, company, siret, address, trades, depts, bio, qual]] of artisans.entries()) {
@@ -28,7 +28,7 @@ const inYear = new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10);
     id, company, siret, address, trades, depts, bio, qual, `DEC-2026-${1000 + i}`, inYear);
     ids.push(id);
   }
-  const client = await user('client', 'Camille Durand', 'camille@servizone.test', '06 98 76 54 32');
+  const client = await user('client', 'Camille Durand', 'camille@daviservice.test', '06 98 76 54 32');
   const r1 = (await run(`INSERT INTO requests (client_id, category, title, description, address, postcode, city, department, status, created_at)
     VALUES (?, 'plomberie', 'Fuite sous l''évier de la cuisine', 'Une fuite goutte à goutte au niveau du siphon depuis une semaine. Le meuble sous évier commence à gonfler.', '23 rue de la Roquette', '75011', 'Paris', '75', 'open', datetime('now', '-1 day'))`, client)).lastInsertRowid;
   await run(`INSERT INTO requests (client_id, category, title, description, address, postcode, city, department)
@@ -47,7 +47,7 @@ const inYear = new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10);
 
 console.log(`Base de démonstration créée : ${dbFile}
   Mot de passe pour tous les comptes : servizone123
-  Particulier : camille@servizone.test
-  Artisans    : karim@ (plomberie), sophie@ (peinture), thomas@ (électricité) — @servizone.test
-  Admin       : admin@servizone.test`);
+  Particulier : camille@daviservice.test
+  Artisans    : karim@ (plomberie), sophie@ (peinture), thomas@ (électricité) — @daviservice.test
+  Admin       : admin@daviservice.test`);
 })();
