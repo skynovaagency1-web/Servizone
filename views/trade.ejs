@@ -31,7 +31,7 @@
     <div class="section-head"><div><p class="eyebrow">Artisans vérifiés</p><h2 class="display"><%= artisans.length ? 'Nos ' + trade.plural : 'Bientôt nos ' + trade.plural %></h2></div>
       <% if (artisans.length) { %><a class="btn btn-light" href="/artisans?categorie=<%= trade.category %>">Tout voir <span class="arrow">→</span></a><% } %></div>
     <% if (!artisans.length) { %>
-      <div class="panel"><p class="muted" style="margin:0">Aucun professionnel vérifié n'est encore inscrit pour ce métier. Publiez votre demande : notre équipe vous trouve quelqu'un. Vous êtes <%= trade.label.toLowerCase() %> ? <a href="/devenir-artisan">Rejoignez Servizone</a>.</p></div>
+      <div class="panel"><p class="muted" style="margin:0">Aucun professionnel vérifié n'est encore inscrit pour ce métier. Publiez votre demande : notre équipe vous trouve quelqu'un. Vous êtes <%= trade.label.toLowerCase() %> ? <a href="/devenir-artisan">Rejoignez Daviservice</a>.</p></div>
     <% } else { %>
       <div class="grid grid-3"><% artisans.forEach(a => { %><%- include('partials/artisan-card', { a }) %><% }) %></div>
     <% } %>

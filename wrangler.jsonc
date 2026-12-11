@@ -1,5 +1,5 @@
 {
-  // Configuration Cloudflare Workers de Servizone. Voir DEPLOIEMENT.md.
+  // Configuration Cloudflare Workers de Daviservice. Voir DEPLOIEMENT.md.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "servizone",
   "main": "src/worker.mjs",
@@ -12,7 +12,7 @@
   "vars": {
     "NODE_ENV": "production",
     "APP_URL": "https://servizone.skynovaagency.workers.dev",
-    "MAIL_FROM": "Servizone <noreply@servizone.fr>"
+    "MAIL_FROM": "Daviservice <noreply@daviservice.fr>"
   },
   "d1_databases": [
     {

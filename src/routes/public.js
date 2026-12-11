@@ -46,14 +46,14 @@ router.get('/conditions', async (req, res) => res.render('legal/conditions', { t
 
 router.get('/comment-ca-marche', async (req, res) => res.render('how-it-works', { title: 'Comment ça marche', description: 'Publiez votre demande, comparez des devis détaillés d’artisans vérifiés et notez-les après le chantier. Découvrez nos vérifications : SIRET, assurance décennale, devis conformes.' }));
 router.get('/devenir-artisan', async (req, res) => res.render('become-artisan', { title: 'Devenir artisan partenaire', description: 'Plombier, électricien, peintre ou artisan multiservice : recevez des demandes de chantiers près de chez vous, gratuitement pendant la phase pilote.' }));
-router.get('/a-propos', async (req, res) => res.render('about', { title: 'À propos', description: 'Servizone aide les particuliers à trouver un artisan vérifié près de chez eux, simplement et en toute confiance.' }));
+router.get('/a-propos', async (req, res) => res.render('about', { title: 'À propos', description: 'Daviservice aide les particuliers à trouver un artisan vérifié près de chez eux, simplement et en toute confiance.' }));
 
-router.get('/aide', async (req, res) => res.render('help', { title: 'Questions fréquentes', description: 'Comment fonctionne Servizone pour les particuliers et les artisans : demandes, devis, vérifications, avis et données personnelles.' }));
+router.get('/aide', async (req, res) => res.render('help', { title: 'Questions fréquentes', description: 'Comment fonctionne Daviservice pour les particuliers et les artisans : demandes, devis, vérifications, avis et données personnelles.' }));
 
-router.get('/tarifs-artisans', async (req, res) => res.render('pricing', { title: 'Tarifs artisans', description: 'Servizone est gratuit pour les artisans pendant la phase pilote.' }));
+router.get('/tarifs-artisans', async (req, res) => res.render('pricing', { title: 'Tarifs artisans', description: 'Daviservice est gratuit pour les artisans pendant la phase pilote.' }));
 
 const TOPICS = {
-  question: 'Une question sur Servizone',
+  question: 'Une question sur Daviservice',
   artisan: 'Un problème avec un artisan',
   client: 'Un problème avec un client',
   avis: 'Signaler un avis',

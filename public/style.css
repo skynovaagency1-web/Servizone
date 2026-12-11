@@ -1,4 +1,4 @@
-/* Servizone — palette chaude (brun, sable, crème), panneaux arrondis et boutons pilule. */
+/* Daviservice — palette chaude (brun, sable, crème), panneaux arrondis et boutons pilule. */
 :root {
   --espresso: #2b170c;
   --brown: #4a2c1a;
@@ -64,7 +64,7 @@ button.link { background: none; border: 0; font: inherit; cursor: pointer; }
 /* Héros */
 .hero { position: relative; margin-top: 18px; border-radius: 36px; overflow: hidden; color: #fbf1e2; background: radial-gradient(120% 90% at 70% 10%, #8e735b 0%, #4a2c1a 45%, #2b170c 100%); padding: clamp(28px, 5vw, 64px); isolation: isolate; }
 .hero::before { content: ''; position: absolute; inset: 0; background: var(--hero-img) center/cover; opacity: .18; mix-blend-mode: luminosity; z-index: -2; }
-.hero .watermark { position: absolute; left: 50%; bottom: -3vw; transform: translateX(-50%); font-family: var(--display); font-weight: 200; font-size: clamp(80px, 17vw, 260px); letter-spacing: .08em; color: transparent; -webkit-text-stroke: 1px rgba(231, 223, 216, .22); white-space: nowrap; z-index: -1; pointer-events: none; }
+.hero .watermark { position: absolute; left: 50%; bottom: -3vw; transform: translateX(-50%); font-family: var(--display); font-weight: 200; font-size: clamp(64px, 14vw, 220px); letter-spacing: .08em; color: transparent; -webkit-text-stroke: 1px rgba(231, 223, 216, .22); white-space: nowrap; z-index: -1; pointer-events: none; }
 .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: center; }
 .hero h1 { font-size: clamp(2.4rem, 6vw, 5rem); margin-bottom: 18px; color: #fbf1e2; }
 .hero h1 em { font-style: normal; font-weight: 500; color: var(--gold); }
