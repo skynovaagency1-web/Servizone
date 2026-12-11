@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= title %> · Daviservice</title>
   <meta name="description" content="<%= typeof description !== 'undefined' ? description : 'Daviservice met en relation les particuliers avec des artisans vérifiés près de chez eux : plomberie, électricité, peinture et petits travaux.' %>">
+  <link rel="canonical" href="<%= siteUrl + path %>">
+  <meta property="og:site_name" content="Daviservice">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<%= title %> · Daviservice">
+  <meta property="og:url" content="<%= siteUrl + path %>">
+  <meta property="og:locale" content="fr_FR">
+  <% if (path === '/') { %>
+  <script type="application/ld+json"><%- JSON.stringify([
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Daviservice', alternateName: 'daviservice.com', url: siteUrl + '/' },
+    { '@context': 'https://schema.org', '@type': 'Organization', name: 'Daviservice', url: siteUrl + '/', logo: siteUrl + '/favicon.svg' },
+  ]).replace(/</g, '\\u003c') %></script>
+  <% } %>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/fonts/jost/index.css">
   <link rel="stylesheet" href="/fonts/dm-sans/index.css">

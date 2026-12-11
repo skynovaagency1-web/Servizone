@@ -72,6 +72,7 @@ app.use(async (req, res, next) => {
   res.locals.flash = s.flash || null;
   delete s.flash;
   res.locals.path = req.path;
+  res.locals.siteUrl = require('./mailer').APP_URL;
   Object.assign(res.locals, lib, photos);
   req.flash = (type, text) => { req.session.flash = { type, text }; };
   next();
