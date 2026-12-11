@@ -1,7 +1,7 @@
 {
   // Configuration Cloudflare Workers de Daviservice. Voir DEPLOIEMENT.md.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "servizone",
+  "name": "daviservice",
   "main": "src/worker.mjs",
   "compatibility_date": "2025-10-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -11,7 +11,7 @@
   "observability": { "enabled": true },
   "vars": {
     "NODE_ENV": "production",
-    "APP_URL": "https://servizone.skynovaagency.workers.dev",
+    "APP_URL": "https://daviservice.skynovaagency.workers.dev",
     "MAIL_FROM": "Daviservice <noreply@daviservice.fr>"
   },
   "d1_databases": [
