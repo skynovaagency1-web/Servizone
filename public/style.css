@@ -226,6 +226,12 @@ td.num, th.num { text-align: right; white-space: nowrap; }
 
 .page-head { margin: 40px 0 24px; }
 .page-head h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+/* En-tête de page sur le décor de pierre sablée */
+.page-head.scene { position: relative; isolation: isolate; overflow: hidden; margin-top: 18px; padding: clamp(26px, 4.5vw, 56px); border-radius: 36px; background: #d9cdb9 url('/img/scene-desert.svg') center 62%/cover no-repeat; border: 1px solid rgba(255,255,255,.55); box-shadow: 0 30px 60px -44px rgba(60,44,30,.7); }
+.page-head.scene::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(239,231,219,.86), rgba(239,231,219,.55) 55%, rgba(239,231,219,.15)); }
+.page-head.scene .muted { color: var(--brown); }
+.page-head.scene .eyebrow, .page-head.scene .eyebrow a { color: var(--brown-2); }
+.scene-photo { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: center 15%; border-radius: 26px; border: 8px solid rgba(255,252,246,.5); box-shadow: 0 34px 60px -30px rgba(50,36,24,.65); }
 .page-head h1.display { font-family: var(--display); font-weight: 300; }
 .kpi { font-family: var(--display); font-weight: 300; font-size: 2.6rem; line-height: 1; }
 .split { display: grid; grid-template-columns: 1.4fr .9fr; gap: 24px; align-items: start; }

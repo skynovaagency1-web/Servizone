@@ -48,7 +48,7 @@ test('helpers', () => {
 
 test('pages publiques', async () => {
   const v = agent();
-  for (const p of ['/', '/artisans', '/aide', '/contact', '/tarifs-artisans', '/plombier/paris', '/plombier', '/petits-travaux', '/comment-ca-marche', '/devenir-artisan', '/a-propos', '/connexion', '/inscription', '/mot-de-passe-oublie', '/confidentialite', '/mentions-legales', '/conditions']) {
+  for (const p of ['/', '/artisans', '/aide', '/contact', '/tarifs-artisans', '/plombier/paris', '/plombier', '/petits-travaux', '/comment-ca-marche', '/devenir-artisan', '/a-propos', '/connexion', '/inscription', '/mot-de-passe-oublie', '/confidentialite', '/mentions-legales', '/conditions', '/fonctionnement-plateforme', '/charte-de-confiance', '/guide-devis', '/zones-d-intervention', '/plan-du-site']) {
     assert.equal((await v(p)).status, 200, p);
   }
   assert.equal((await v('/plombier/lyon')).status, 404);
