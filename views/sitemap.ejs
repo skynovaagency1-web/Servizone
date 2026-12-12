@@ -1,0 +1,29 @@
+<%- include('partials/head') %>
+<div class="wrap">
+  <div class="page-head scene">
+    <p class="eyebrow">Navigation</p>
+    <h1 class="display">Plan du site</h1>
+  </div>
+  <section class="grid grid-3" style="margin-top:32px">
+    <div class="panel"><h3>Particuliers</h3><ul class="check-list">
+      <li><a href="/demandes/nouvelle">Publier une demande</a></li><li><a href="/artisans">Trouver un artisan</a></li><li><a href="/comment-ca-marche">Comment ça marche</a></li><li><a href="/guide-devis">Bien lire un devis</a></li><li><a href="/charte-de-confiance">Charte de confiance</a></li><li><a href="/zones-d-intervention">Zones d'intervention</a></li><li><a href="/aide">Questions fréquentes</a></li>
+    </ul></div>
+    <div class="panel"><h3>Artisans</h3><ul class="check-list">
+      <li><a href="/devenir-artisan">Devenir artisan partenaire</a></li><li><a href="/inscription?role=artisan">Créer mon profil</a></li><li><a href="/tarifs-artisans">Tarifs</a></li><li><a href="/fonctionnement-plateforme#classement">Classement et référencement</a></li><li><a href="/connexion">Connexion</a></li>
+    </ul></div>
+    <div class="panel"><h3>Informations</h3><ul class="check-list">
+      <li><a href="/a-propos">À propos</a></li><li><a href="/contact">Contact</a></li><li><a href="/fonctionnement-plateforme">Fonctionnement de la plateforme</a></li><li><a href="/mentions-legales">Mentions légales</a></li><li><a href="/confidentialite">Confidentialité</a></li><li><a href="/conditions">Conditions d'utilisation</a></li>
+    </ul></div>
+  </section>
+  <section>
+    <div class="section-head"><div><p class="eyebrow">Métiers</p><h2 class="display">Par métier et par ville</h2></div></div>
+    <div class="grid grid-4">
+      <% Object.entries(TRADES).forEach(([ts, t]) => { %>
+        <div class="panel"><h3><a href="/<%= ts %>"><%= t.label %></a></h3><ul style="list-style:none;padding:0;margin:0;display:grid;gap:6px" class="small">
+          <% Object.entries(CITIES).forEach(([cs, c]) => { %><li><a href="/<%= ts %>/<%= cs %>"><%= t.label %> à <%= c.name %></a></li><% }) %>
+        </ul></div>
+      <% }) %>
+    </div>
+  </section>
+</div>
+<%- include('partials/foot') %>

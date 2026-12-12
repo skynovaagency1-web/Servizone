@@ -1,6 +1,6 @@
 <%- include('partials/head') %>
 <div class="wrap">
-  <div class="page-head grid grid-2" style="align-items:center;gap:40px">
+  <div class="page-head scene grid grid-2" style="align-items:center;gap:40px">
     <div>
       <p class="eyebrow"><a href="/">Accueil</a> · <%= CATEGORIES[trade.category] %></p>
       <h1 class="display"><%= trade.label %></h1>
@@ -10,7 +10,7 @@
         <a class="btn btn-light" href="/artisans?categorie=<%= trade.category %>">Voir les <%= trade.plural %></a>
       </div>
     </div>
-    <img src="<%= photoFor(trade.category, 0).replace('-s.webp', '-l.webp') %>" alt="<%= CATEGORIES[trade.category] %>" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px">
+    <img src="<%= photoFor(trade.category, 0).replace('-s.webp', '-l.webp') %>" alt="<%= CATEGORIES[trade.category] %>" class="scene-photo">
   </div>
 
   <section class="grid grid-2" style="align-items:stretch">

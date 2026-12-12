@@ -1,0 +1,70 @@
+<%- include('partials/head') %>
+<div class="wrap">
+  <div class="page-head scene">
+    <p class="eyebrow">Confiance</p>
+    <h1 class="display">Charte de confiance</h1>
+    <p class="muted" style="max-width:640px">Nos engagements envers les particuliers et les artisans, et ce que vous pouvez faire si quelque chose se passe mal.</p>
+  </div>
+
+  <section class="grid grid-2" style="align-items:stretch;margin-top:32px">
+    <div class="panel">
+      <p class="eyebrow">Pour les particuliers</p>
+      <h2>Ce que nous garantissons</h2>
+      <ul class="check-list">
+        <li>Des artisans dont l'entreprise, le SIRET et l'assurance décennale ont été vérifiés à la main.</li>
+        <li>Des devis détaillés ligne par ligne, avec les mentions obligatoires des devis de travaux.</li>
+        <li>Votre adresse exacte et vos coordonnées restent privées jusqu'à ce que vous acceptiez un devis.</li>
+        <li>Des avis laissés uniquement par des clients ayant réellement fait réaliser les travaux.</li>
+        <li>Un service gratuit et sans engagement : vous restez libre de n'accepter aucun devis.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <p class="eyebrow">Pour les artisans</p>
+      <h2>Ce que nous vous promettons</h2>
+      <ul class="check-list">
+        <li>Uniquement des demandes de votre métier et de vos départements.</li>
+        <li>Aucun classement payant : votre place dépend de vos avis clients.</li>
+        <li>Des demandes décrites avec photos pour chiffrer juste dès le premier devis.</li>
+        <li>Pas de démarchage commercial, pas de revente de vos données.</li>
+        <li>Un droit de réponse : signalez-nous tout avis abusif.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><div><p class="eyebrow">Engagements réciproques</p><h2 class="display">Ce que nous attendons de chacun</h2></div></div>
+    <div class="grid grid-3">
+      <div class="panel step"><div class="num">01</div><h3>Respect</h3><p class="muted">Des échanges courtois, des rendez-vous honorés ou annulés à l'avance, des réponses dans un délai raisonnable.</p></div>
+      <div class="panel step"><div class="num">02</div><h3>Honnêteté</h3><p class="muted">Des demandes sincères et décrites fidèlement, des devis clairs, des avis qui reflètent la prestation réelle.</p></div>
+      <div class="panel step"><div class="num">03</div><h3>Conformité</h3><p class="muted">Un devis écrit avant les travaux, une facture à la fin, et une assurance à jour pour l'artisan.</p></div>
+    </div>
+  </section>
+
+  <section id="probleme">
+    <div class="grid grid-2" style="align-items:stretch">
+      <div class="panel panel-dark">
+        <p class="eyebrow">Un souci ?</p>
+        <h2 class="display" style="font-weight:300;font-size:2rem">Que faire si ça se passe mal</h2>
+        <ol style="display:grid;gap:10px;padding-left:20px">
+          <li>Parlez-en d'abord avec l'artisan ou le client, par la messagerie du devis : beaucoup de malentendus se règlent ainsi.</li>
+          <li>Si le problème persiste, <a style="color:#fbf5ec" href="/contact?sujet=artisan">signalez-le-nous</a> en précisant la demande concernée. Nous répondons sous 48 h ouvrées.</li>
+          <li>Nous pouvons suspendre ou retirer un artisan ou un compte en cas de manquement grave ou répété.</li>
+          <li>Pour un litige sur les travaux eux-mêmes, vous pouvez recourir au médiateur de la consommation dont relève l'artisan, indiqué sur ses documents commerciaux, ou à <a style="color:#fbf5ec" href="https://www.economie.gouv.fr/mediation-conso" target="_blank" rel="noopener">la médiation de la consommation</a>.</li>
+        </ol>
+      </div>
+      <div class="panel" style="display:grid;align-content:space-between;gap:20px">
+        <div>
+          <p class="eyebrow">Signaler</p>
+          <h2>Un avis, un artisan ou un comportement suspect ?</h2>
+          <p class="muted">Faux avis, artisan injoignable, demande d'acompte anormale, comportement inapproprié : prévenez-nous, nous vérifions chaque signalement.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-dark" href="/contact?sujet=artisan">Signaler un artisan <span class="arrow">→</span></a>
+          <a class="btn btn-light" href="/contact?sujet=avis">Signaler un avis</a>
+          <a class="btn btn-light" href="/contact?sujet=client">Signaler un client</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<%- include('partials/foot') %>

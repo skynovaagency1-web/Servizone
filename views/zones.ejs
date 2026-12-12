@@ -1,0 +1,25 @@
+<%- include('partials/head') %>
+<div class="wrap">
+  <div class="page-head scene">
+    <p class="eyebrow">Zone pilote</p>
+    <h1 class="display">Zones d'intervention</h1>
+    <p class="muted" style="max-width:640px">Daviservice démarre à Paris et en petite couronne (75, 92, 93, 94). Choisissez votre ville et le métier dont vous avez besoin.</p>
+  </div>
+  <section class="grid grid-3" style="margin-top:32px">
+    <% Object.entries(CITIES).forEach(([cs, c]) => { %>
+      <div class="panel">
+        <p class="eyebrow"><%= c.department %></p>
+        <h2 style="font-size:1.4rem"><%= c.name %></h2>
+        <div class="link-cloud">
+          <% Object.entries(TRADES).forEach(([ts, t]) => { %><a href="/<%= ts %>/<%= cs %>"><%= t.label %></a><% }) %>
+        </div>
+      </div>
+    <% }) %>
+  </section>
+  <section class="panel" style="text-align:center">
+    <h2>Votre ville n'est pas dans la liste ?</h2>
+    <p class="muted">Publiez quand même votre demande : les artisans vérifiés de votre département la recevront.</p>
+    <a class="btn btn-dark" href="/demandes/nouvelle">Publier une demande <span class="arrow">→</span></a>
+  </section>
+</div>
+<%- include('partials/foot') %>

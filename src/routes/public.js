@@ -50,6 +50,11 @@ router.get('/a-propos', async (req, res) => res.render('about', { title: 'À pro
 
 router.get('/aide', async (req, res) => res.render('help', { title: 'Questions fréquentes', description: 'Comment fonctionne Daviservice pour les particuliers et les artisans : demandes, devis, vérifications, avis et données personnelles.' }));
 
+router.get('/fonctionnement-plateforme', async (req, res) => res.render('platform-info', { title: 'Fonctionnement de la plateforme', description: 'Référencement et classement des artisans, rémunération et contrôle des avis sur Daviservice.' }));
+router.get('/charte-de-confiance', async (req, res) => res.render('trust', { title: 'Charte de confiance', description: 'Nos engagements envers les particuliers et les artisans, et que faire si un chantier se passe mal.' }));
+router.get('/guide-devis', async (req, res) => res.render('quote-guide', { title: 'Bien lire un devis de travaux', description: 'Mentions obligatoires d’un devis d’artisan, comparer plusieurs devis et bons réflexes avant de signer.' }));
+router.get('/zones-d-intervention', async (req, res) => res.render('zones', { title: "Zones d'intervention", description: 'Plombiers, électriciens, peintres et artisans multiservices vérifiés à Paris et en petite couronne.', TRADES, CITIES }));
+router.get('/plan-du-site', async (req, res) => res.render('sitemap', { title: 'Plan du site', TRADES, CITIES }));
 router.get('/tarifs-artisans', async (req, res) => res.render('pricing', { title: 'Tarifs artisans', description: 'Daviservice est gratuit pour les artisans pendant la phase pilote.' }));
 
 const TOPICS = {
@@ -115,7 +120,7 @@ router.get('/:metier', async (req, res, next) => {
 router.get('/robots.txt', async (req, res) => res.type('text/plain').send(`User-agent: *\nDisallow: /admin\nDisallow: /espace-artisan\nDisallow: /demandes\nDisallow: /devis\nSitemap: ${mailer.APP_URL}/sitemap.xml\n`));
 
 router.get('/sitemap.xml', async (req, res) => {
-  const urls = ['/', '/artisans', '/comment-ca-marche', '/devenir-artisan', '/a-propos', '/aide', '/contact', '/tarifs-artisans', '/inscription?role=artisan', '/mentions-legales', '/confidentialite', '/conditions'];
+  const urls = ['/', '/artisans', '/comment-ca-marche', '/devenir-artisan', '/a-propos', '/aide', '/contact', '/tarifs-artisans', '/fonctionnement-plateforme', '/charte-de-confiance', '/guide-devis', '/zones-d-intervention', '/plan-du-site', '/inscription?role=artisan', '/mentions-legales', '/confidentialite', '/conditions'];
   for (const t of Object.keys(TRADES)) urls.push(`/${t}`);
   for (const t of Object.keys(TRADES)) for (const c of Object.keys(CITIES)) urls.push(`/${t}/${c}`);
   for (const a of await all('SELECT user_id FROM artisans WHERE verified = 1')) urls.push(`/artisans/${a.user_id}`);
